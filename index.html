@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Doug Hider | Past-Client Move & Referral Diagnostic</title>
+<style>
+:root{
+  --navy:#0F172A;--gold:#C5A46D;--cream:#F7F5EF;
+  --ink:#263143;--muted:#707989;--line:#E8E3D9;
+  --white:#fff;--soft:#F2EFE8;--danger:#984848;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.page{width:min(100% - 30px,780px);margin:auto;padding:30px 0 55px}
+.topline{display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.brand{font-size:13px;font-weight:700;letter-spacing:2.3px;color:var(--navy)}
+.brand span{color:var(--gold)}
+.private{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.hero{padding:42px 0 25px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;
+  color:#9A7A49;text-transform:uppercase}
+h1{font:400 clamp(32px,6vw,47px)/1.12 Georgia,serif;
+  letter-spacing:-.7px;color:var(--navy);margin:12px 0}
+.hero p{font-size:14px;color:#5E6878;max-width:630px;margin:0}
+.context{margin-top:22px;padding:15px 17px;background:#fff9;
+  border-left:2px solid var(--gold);font-size:12px;color:#566071}
+.context strong{color:var(--navy)}
+.panel{padding:25px;background:var(--white);border:1px solid var(--line);
+  border-radius:8px;box-shadow:0 10px 28px #0f172a08}
+h2{margin:0;color:var(--navy);font:400 24px Georgia,serif}
+.note{font-size:12px;color:var(--muted);margin:5px 0 18px}
+label{display:block;margin:0 0 7px;font-size:12px;font-weight:700;color:#394456}
+input{width:100%;min-height:46px;padding:11px 13px;border:1px solid #DCD8CF;
+  border-radius:4px;background:#fffefa;color:var(--navy);font:inherit;font-size:14px}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #c5a46d22}
+.period{margin-bottom:19px}
+.stages{display:grid;gap:12px}
+.stage{display:grid;grid-template-columns:1fr 135px;gap:14px;align-items:center;
+  padding:14px;border:1px solid var(--line);border-radius:5px;background:#fffefa}
+.num{display:block;color:#9A7A49;font-size:10px;font-weight:700;letter-spacing:1.3px}
+.stage-title{font-size:14px;font-weight:700;color:var(--navy)}
+.help{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.stage input{max-width:135px}
+.primary{width:100%;min-height:51px;margin-top:21px;padding:13px 18px;
+  background:var(--navy);color:white;border:0;border-radius:4px;cursor:pointer;
+  font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+.primary:hover{background:#1D2B45}
+.error{display:none;margin-top:15px;padding:12px;border:1px solid #e6caca;
+  background:#fbf3f2;color:var(--danger);font-size:12px;border-radius:4px}
+.result{display:none;margin-top:20px;padding:23px;border:1px solid #ddd3c1;
+  border-top:3px solid var(--gold);border-radius:6px;background:#fffefa;
+  scroll-margin-top:16px}
+.result.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.kicker{color:#9A7A49;font-size:10px;font-weight:700;letter-spacing:1.7px}
+.result h2{font-size:26px;margin:7px 0}
+.intro{font-size:12px;color:var(--muted);margin:0 0 18px}
+.weakest{padding:18px;background:var(--navy);color:white;border-radius:5px}
+.w-label{font-size:10px;color:#D8C29D;letter-spacing:1.5px;font-weight:700}
+.w-name{font-size:17px;font-weight:700;margin:8px 0 13px}
+.metrics{display:flex;flex-wrap:wrap;gap:25px}
+.metric strong{display:block;color:#E4C994;font:400 30px Georgia,serif}
+.metric span{font-size:10px;color:#D8DCE5;letter-spacing:1px;text-transform:uppercase}
+.subhead{margin:21px 0 8px;color:var(--navy);font-size:11px;
+  font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.meaning{font-size:13px;color:#505B6A;margin:0}
+.overview{display:grid;gap:7px;margin-top:10px}
+.overview-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--line);font-size:11px;align-items:center}
+.overview-row:last-child{border:0}
+.overview-row .label{color:#505B6A;font-weight:400;margin:0}
+.rate{font-weight:700;color:var(--navy)}
+.drop{color:var(--muted);font-size:10px}
+.overall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.overall-card{padding:13px;background:var(--soft);border-radius:4px}
+.overall-card strong{display:block;color:var(--navy);font:400 25px Georgia,serif}
+.overall-card span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.next{margin-top:19px;padding:15px;border-left:2px solid var(--gold);
+  background:var(--soft);font-size:12px;color:#505B6A}
+.next strong{display:block;margin-bottom:5px;color:var(--navy);
+  font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.action{min-height:46px;padding:11px;border:1px solid var(--navy);
+  border-radius:4px;background:var(--navy);color:white;cursor:pointer;
+  font-size:10px;font-weight:700;letter-spacing:.6px}
+.action.secondary{background:white;color:var(--navy)}
+.action:hover{opacity:.87}
+.fine{margin:14px 0 0;font-size:10px;line-height:1.6;color:#7b8491}
+.footer{margin-top:26px;padding-top:17px;border-top:1px solid var(--line);
+  text-align:center;color:#7b8491;font-size:10px}
+.footer strong{color:var(--navy);letter-spacing:1.5px}
+@media(max-width:560px){
+  .page{width:calc(100% - 22px);padding-top:22px}
+  .hero{padding:30px 0 21px}
+  .panel{padding:17px 13px}
+  .stage{grid-template-columns:1fr 105px;gap:8px;padding:11px}
+  .stage input{max-width:105px}
+  .stage-title{font-size:12px}
+  .help{font-size:10px}
+  .result{padding:17px 13px}
+  .actions{grid-template-columns:1fr}
+  .overview-row{grid-template-columns:1fr auto}
+  .drop{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="topline">
+    <div class="brand">SHARD<span> / </span>MEDIA</div>
+    <div class="private">Private diagnostic · No account required</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Past-client relationship review</div>
+    <h1>Are past-client move signals reaching a clear next step?</h1>
+    <p>
+      A short diagnostic for Doug Hider. Measure how a selected group of
+      past-client relationships moves from review to a discussed need,
+      a relevant next step, and an acknowledged introduction.
+    </p>
+    <div class="context">
+      <strong>What this measures</strong><br>
+      The progression of past-client relationships through a move or referral
+      process. It does not assume that every past client intends to move,
+      sell, buy, or make a referral.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Your relationship funnel</h2>
+    <p class="note">
+      Count unique past-client relationships from the same review cohort
+      and reporting period. Count each relationship once at each stage reached.
+    </p>
+
+    <div class="period">
+      <label for="period">Reporting period / cohort</label>
+      <input id="period" type="text" placeholder="e.g. Q3 2026 past-client review">
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div><span class="num">STAGE 01</span>
+          <div class="stage-title">Past Clients Reviewed</div>
+          <span class="help">Unique past-client relationships included in this review cohort.</span>
+        </div>
+        <input id="s0" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Past clients reviewed">
+      </div>
+      <div class="stage">
+        <div><span class="num">STAGE 02</span>
+          <div class="stage-title">Move / Referral Signals Identified</div>
+          <span class="help">A stated or observed reason to discuss a future real-estate need.</span>
+        </div>
+        <input id="s1" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Move or referral signals identified">
+      </div>
+      <div class="stage">
+        <div><span class="num">STAGE 03</span>
+          <div class="stage-title">Plans Discussed</div>
+          <span class="help">A two-way conversation about timing, location, or next housing needs.</span>
+        </div>
+        <input id="s2" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Plans discussed">
+      </div>
+      <div class="stage">
+        <div><span class="num">STAGE 04</span>
+          <div class="stage-title">Relevant Next Step Matched</div>
+          <span class="help">A local plan, destination agent, or appropriate service path agreed.</span>
+        </div>
+        <input id="s3" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Relevant next step matched">
+      </div>
+      <div class="stage">
+        <div><span class="num">STAGE 05</span>
+          <div class="stage-title">Warm Introduction Accepted</div>
+          <span class="help">The receiving agent or partner has acknowledged the introduction.</span>
+        </div>
+        <input id="s4" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="Warm introductions accepted">
+      </div>
+    </div>
+
+    <div class="error" id="error" role="alert"></div>
+    <button class="primary" id="reveal" type="button">Reveal My Conversion Gap</button>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="kicker">Your diagnostic result</div>
+      <h2>Relationship progression review</h2>
+      <p class="intro" id="intro"></p>
+
+      <div class="weakest">
+        <div class="w-label">WEAKEST TRANSITION</div>
+        <div class="w-name" id="weak-name"></div>
+        <div class="metrics">
+          <div class="metric"><strong id="weak-rate">—</strong><span>Conversion rate</span></div>
+          <div class="metric"><strong id="weak-drop">—</strong><span>Not progressed</span></div>
+        </div>
+      </div>
+
+      <div class="subhead">What this means in practice</div>
+      <p class="meaning" id="meaning"></p>
+
+      <div class="subhead">Stage-by-stage overview</div>
+      <div class="overview" id="overview"></div>
+
+      <div class="overall">
+        <div class="overall-card">
+          <strong id="overall-rate">—</strong>
+          <span>Reached acknowledged introduction</span>
+        </div>
+        <div class="overall-card">
+          <strong id="overall-gap">—</strong>
+          <span>Not yet at final stage</span>
+        </div>
+      </div>
+
+      <div class="next">
+        <strong>Calm next step</strong>
+        If you'd like a second set of eyes on how this stage operates in your
+        workflow, reply to my email with your cohort numbers or a quick note —
+        no obligation.
+      </div>
+
+      <div class="actions">
+        <button class="action" id="email" type="button">Email My Results to Shard Media</button>
+        <button class="action secondary" id="copy" type="button">Copy Result Summary</button>
+      </div>
+
+      <p class="fine">
+        The lowest conversion rate and the largest numerical drop-off are
+        different measures. These are initial screening indicators, not proof
+        of lost clients, missed transactions, or referral income. A client who
+        has no current move plans is not automatically a missed opportunity.
+        Referral arrangements must follow applicable licensing rules and
+        brokerage policies. All calculations run locally in this browser;
+        this page does not upload or store personal data.
+      </p>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <strong>SHARD MEDIA</strong><br>
+    Diagnosis before prescription.
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  const stages = [
+    "Reviewed → Signal Identified",
+    "Signal Identified → Plans Discussed",
+    "Plans Discussed → Next Step Matched",
+    "Next Step Matched → Introduction Accepted"
+  ];
+
+  const explanations = [
+    "This stage measures whether the review process is identifying a stated or observable reason for a future real-estate conversation. A low rate may reflect how the cohort was selected or how relationship signals are recorded; it does not mean every client should have a move plan.",
+    "A signal may be known without a direct conversation about the client's timing, destination, property plans, or preferred next step. Review how those signals become a two-way discussion rather than assuming the client is ready to transact.",
+    "A conversation may happen without a specific next step being agreed. That next step could be a local buyer or seller plan, a destination-market agent match, or another appropriate service connection.",
+    "A suitable agent or service path may be identified, but the introduction is not complete until the receiving person acknowledges it. Review the introduction and confirmation process so the client is not left unsure who will contact them next."
+  ];
+
+  const $ = id => document.getElementById(id);
+  let latestSummary = "";
+
+  function error(message){
+    $("error").textContent = message;
+    $("error").style.display = "block";
+    $("result").style.display = "none";
+    $("result").classList.remove("show");
+  }
+  function clearError(){
+    $("error").textContent = "";
+    $("error").style.display = "none";
+  }
+  function readValues(){
+    const values = [];
+    for(let i=0;i<5;i++){
+      const raw = $("s"+i).value.trim();
+      if(raw==="") return {error:"Please enter a number for every stage. Enter 0 when no relationships reached that stage."};
+      const n = Number(raw);
+      if(!Number.isFinite(n)||!Number.isInteger(n)||n<0)
+        return {error:"Use non-negative whole numbers only. Decimals and negative values are not valid."};
+      values.push(n);
+    }
+    for(let i=1;i<5;i++){
+      if(values[i]>values[i-1])
+        return {error:"A later stage cannot contain more relationships than the previous stage. Check that all figures use the same cohort, period, and counting method."};
+    }
+    return {values};
+  }
+  function percent(n){return (n*100).toFixed(1)+"%";}
+
+  function calculate(v){
+    const rows = stages.map((name,i)=>({
+      name,from:v[i],to:v[i+1],drop:v[i]-v[i+1],
+      rate:v[i]===0?null:v[i+1]/v[i],index:i
+    }));
+    const valid=rows.filter(x=>x.rate!==null);
+    const weakest=valid.length?valid.reduce((a,b)=>b.rate<a.rate?b:a):null;
+    const largest=rows.reduce((a,b)=>b.drop>a.drop?b:a);
+    const overallRate=v[0]===0?null:v[4]/v[0];
+    return {rows,weakest,largest,overallRate,notFinal:v[0]-v[4]};
+  }
+
+  function render(v,c,period){
+    $("intro").textContent=(period?"Cohort: "+period+". ":"")+
+      "The figures below show how the selected past-client relationships progressed through the five stages.";
+
+    if(c.weakest){
+      $("weak-name").textContent=c.weakest.name;
+      $("weak-rate").textContent=percent(c.weakest.rate);
+      $("weak-drop").textContent=c.weakest.drop.toLocaleString();
+      $("meaning").textContent=explanations[c.weakest.index];
+    }else{
+      $("weak-name").textContent="No transition rate can be calculated";
+      $("weak-rate").textContent="N/A";
+      $("weak-drop").textContent="N/A";
+      $("meaning").textContent="The first-stage count is zero, so there is no measurable base for conversion. Enter a cohort with at least one past-client relationship to calculate stage rates.";
+    }
+
+    $("overview").innerHTML="";
+    c.rows.forEach(r=>{
+      const row=document.createElement("div");
+      row.className="overview-row";
+      const label=document.createElement("span");
+      label.className="label";label.textContent=r.name;
+      const rate=document.createElement("span");
+      rate.className="rate";rate.textContent=r.rate===null?"Not calculable":percent(r.rate);
+      const drop=document.createElement("span");
+      drop.className="drop";
+      drop.textContent=r.rate===null?"Starting count = 0":r.drop.toLocaleString()+" not progressed";
+      row.append(label,rate,drop);
+      $("overview").appendChild(row);
+    });
+
+    $("overall-rate").textContent=c.overallRate===null?"N/A":percent(c.overallRate);
+    $("overall-gap").textContent=c.notFinal.toLocaleString();
+
+    latestSummary=
+      "DOUG HIDER — PAST-CLIENT MOVE & REFERRAL DIAGNOSTIC\n"+
+      "Reporting cohort: "+(period||"Not specified")+"\n\n"+
+      "STAGE COUNTS\n"+
+      "Past Clients Reviewed: "+v[0]+"\n"+
+      "Move / Referral Signals Identified: "+v[1]+"\n"+
+      "Plans Discussed: "+v[2]+"\n"+
+      "Relevant Next Step Matched: "+v[3]+"\n"+
+      "Warm Introductions Accepted: "+v[4]+"\n\n"+
+      "WEAKEST TRANSITION\n"+
+      (c.weakest?c.weakest.name+" — "+percent(c.weakest.rate)+
+      " conversion; "+c.weakest.drop+" not progressed":"Not calculable; starting count is zero")+"\n\n"+
+      "OVERALL CAPTURE TO ACKNOWLEDGED INTRODUCTION\n"+
+      (c.overallRate===null?"Not calculable":percent(c.overallRate))+"\n"+
+      "Not yet at final stage: "+c.notFinal+"\n\n"+
+      "STAGE OVERVIEW\n"+
+      c.rows.map(r=>r.name+": "+(r.rate===null?"Not calculable":percent(r.rate))+
+      " | Not progressed: "+r.drop).join("\n")+"\n\n"+
+      "INTERPRETATION\n"+
+      (c.weakest?explanations[c.weakest.index]:"No measurable starting cohort.")+
+      "\n\nNote: Screening indicators only, not proof of lost clients or transactions. Calculated locally in browser.";
+  }
+
+  $("reveal").addEventListener("click",()=>{
+    clearError();
+    const input=readValues();
+    if(input.error){error(input.error);return;}
+    const c=calculate(input.values);
+    render(input.values,c,$("period").value.trim());
+    $("result").style.display="block";
+    $("result").classList.add("show");
+    requestAnimationFrame(()=>$("result").scrollIntoView({behavior:"smooth",block:"start"}));
+  });
+
+  $("email").addEventListener("click",()=>{
+    if(!latestSummary)return;
+    const subject=encodeURIComponent("Doug Hider — Past-Client Diagnostic Results");
+    const body=encodeURIComponent(
+      "Hi Shard Media,\n\nHere are my diagnostic results:\n\n"+
+      latestSummary+"\n\nI'd like a second set of eyes on this process.\n\n"
+    );
+    window.location.href="mailto:shahla@shardmediaagency.com?subject="+subject+"&body="+body;
+  });
+
+  $("copy").addEventListener("click",async function(){
+    if(!latestSummary)return;
+    const btn=this;
+    try{await navigator.clipboard.writeText(latestSummary);}
+    catch(e){
+      const t=document.createElement("textarea");t.value=latestSummary;
+      document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();
+    }
+    btn.textContent="Copied";
+    setTimeout(()=>btn.textContent="Copy Result Summary",1800);
+  });
+})();
+</script>
+</body>
+</html>
